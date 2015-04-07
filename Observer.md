@@ -20,21 +20,21 @@ mitbekommen.
 
     class Subject {
     public:
-    void attach_Observer(
-    	shared_ptr<Observer> observer) = 0;
-    void detach_Observer(
-    	shared_ptr<Observer> observer) = 0;
-    void notify_Observer() = 0;
+        void attach_Observer(
+    	    shared_ptr<Observer> observer) = 0;
+        void detach_Observer(
+    	    shared_ptr<Observer> observer) = 0;
+        void notify_Observer() = 0;
     };
  
     class ConcreteSubjekt : public Subject {
-    vector<shared_ptr<Observer>> _observer;
-    int   _value;
+        vector<shared_ptr<Observer>> _observer;
+        int   _value;
     public:
-    ConcreteSubjekt() : _value(0) {}
+        ConcreteSubjekt() : _value(0) {}
  
-    void attach_Observer(
-    	shared_ptr<Observer> observer) {
+        void attach_Observer(
+    	    shared_ptr<Observer> observer) {
     	
         _observer.add(observer);
     }
@@ -62,36 +62,36 @@ mitbekommen.
     };
  
     class Observer {
-    void set(int value) = 0;
+        void set(int value) = 0;
     };
  
     class ConcreteObserver1 : public Observer {
     public:
-    void set(int value) {
-        out << "Observer 1 with value = " << value << "\n";
-    }
+        void set(int value) {
+            out << "Observer 1 with value = " << value << "\n";
+        }
     };
  
     class ConcreteObserver2 : public Observer {
     public:
-    void set(int value) {
-        out << "Observer 2 with value = " << value << "\n";
-    }
+        void set(int value) {
+            out << "Observer 2 with value = " << value << "\n";
+        }
     };
  
     int main() {
-    shared_ptr<Subject> oneSubject(new KonkretesSubjekt());
-    shared_ptr<Observer> observer1(
+        shared_ptr<Subject> oneSubject(new KonkretesSubjekt());
+        shared_ptr<Observer> observer1(
     		new ConcreteObserver1());
-    shared_ptr<Observer> observer2(
+        shared_ptr<Observer> observer2(
     		new ConcreteObserver2());
  
-    oneSubject->attach_Observer(observer1);
-    oneSubject->attach_Observer(observer2);
+        oneSubject->attach_Observer(observer1);
+        oneSubject->attach_Observer(observer2);
  
-    oneSubject->setValue(10);
-    oneSubject->detach_Observer(observer1);
-    oneSubject->setValue(20);
+        oneSubject->setValue(10);
+        oneSubject->detach_Observer(observer1);
+        oneSubject->setValue(20);
     }
 
 Ein Nachteil ist der hohe Aufwand bei Änderungen am Subject. Hier muss dann auch
