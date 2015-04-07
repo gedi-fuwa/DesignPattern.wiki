@@ -1,0 +1,1 @@
+Hier die Beschreibung des Guarded Call Patterns mit Codebeispiel.
