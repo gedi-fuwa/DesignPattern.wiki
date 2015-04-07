@@ -1,0 +1,1 @@
+Hier sollen die Beschreibungen für die zum Einsatz kommenden Design Patterns stehen
