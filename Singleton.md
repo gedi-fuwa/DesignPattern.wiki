@@ -1,0 +1,1 @@
+Hier die Beschreibung des Singleton Patterns mit Codebeispiel.
