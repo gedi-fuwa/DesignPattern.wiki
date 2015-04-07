@@ -29,8 +29,8 @@ Problem bei dieser Methode ist die Threadsicherheit. Diese ist nicht mehr
 gegeben. Ein Beispiel für einen Singelton von Scott Meyers, bei dem auch das
 Objekt beim Ende des Programms zerstört wird: 
 
-class Singleton
-{
+    class Singleton
+    {
     private:
         // Standard- und Copykonstruktor sind private. 
         // Nur Methoden dieser Klasse können auf sie 
@@ -56,7 +56,7 @@ class Singleton
             static Singleton Instanz;
             return Instanz;
         }
-};
+    };
 
 Natürlich kann man sich auch für eine andere Art von Singelton entscheiden,
 jedoch ist dies eine einfache Art Singelton umzusetzen. 
