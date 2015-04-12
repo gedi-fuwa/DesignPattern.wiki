@@ -1,35 +1,33 @@
-Hier die Beschreibung des Singleton Patterns mit Codebeispiel.
+"Singelton" ist ein Entwurfsmuster das dafür sorgt, dass es nur eine Instanz einer
+Klasse gibt. Auf diese kann global zugegriffen werden und durch den privaten Konstruktor wird
+verhindert, dass andere Klassen weitere Instanzen erstellen können.
 
----
-Singelton ist ein Entwurfsmuster das dafür sorgt, dass es nur eine Instanz einer
-Klasse gibt. Diese ist global zugreifbar und durch den privaten Konstruktor wird
-verhindert, dass andere Klassen Instanzen erstellen können.
-
-Die Klasse Singelton besteht so aus einem privaten Konstruktor,
-Kopierkonstruktor, einem Zeiger auf die einzigartige Instanz und natürlich dem
+Die Singleton-Klasse umfasst daher einen privaten Konstruktor, einen
+Kopierkonstruktor, einen Zeiger auf die einzigartige Instanz und natürlich den
 Destruktor. Nur eine Methode ist öffentlich, die "GetInstanz"-Methode.
 
-Es gibt viele verschiedene Versionen des Musters. Wir haben uns für diese
-Variante entschieden. Hier muss man zwischen zwei Versionen unterscheiden. es
-gibt eine Eager und eine Lazy Version.
+Es gibt viele verschiedene Implementationen des Musters. Wir haben uns für diese
+Variante entschieden. Besonders muss zwischen zwei Versionen des Musters unterscheiden werden. Es
+gibt eine Eager- und eine Lazy Version.
 
-Bei der Eager Loading Version findet das erzeugen der Instanz beim laden der
+Bei der "Eager Loading" Version findet das Erzeugen der Instanz beim Laden der
 Klasse statt. Vorteile sind hier die Einfachheit und die Threadsicherheit.
 Jedoch gibt es auch Nachteile. Durch eine verfrühte Erzeugung können Probleme
 entstehen. Wenn vor der Initialisierung Informationen benötigt werden kann es zu
 Problemen kommen. Auch eine zu frühe Erzeugung bei ressourcenintensiven
 Singelton kann Probleme machen.
 
-Man sieht der Eager Loding ist nur sinnvoll, wenn es sich um kleine Singeltons
-handelt.
+Man sieht, dass die Eager Loading Version nur dann sinnvoll ist, wenn es sich um eine kleine Singelton Klasse handelt.
 
-Anderst funktioniert das Lazy Loading. Hier wird die Instanz erst beim ersten
-Aufruf erzeugt. Die Methode GetInstance überprüft ob bereits eine Instanz
-erzeugt wurde und erstellt für den Fall das es keine gibt, eine neue. Fals es
-bereits eine Instanz gibt wird diese zurück gegeben.
+Gegenteilig verhält sich die "Lazy Loading" Variante des Singleton Musters. 
+Hier wird die Instanz erst beim ersten Aufruf erzeugt. Die Methode GetInstance überprüft,
+ob bereits eine Instanz erzeugt wurde und erstellt für den Fall, dass es keine gibt, eine neue. 
+Falls es bereits eine Instanz gibt wird diese zurückgegeben.
 
-Problem bei dieser Methode ist die Threadsicherheit. Diese ist nicht mehr
-gegeben. Ein Beispiel für einen Singelton von Scott Meyers, bei dem auch das
+Ein Problem bei dieser Methode ist die Threadsicherheit. Diese ist nicht mehr
+gegeben. 
+
+Es folgt ein Beispiel für eine Implementation des Singelton Patterns von Scott Meyers, bei dem auch das
 Objekt beim Ende des Programms zerstört wird: 
 
     class Singleton
@@ -62,4 +60,4 @@ Objekt beim Ende des Programms zerstört wird:
     };
 
 Natürlich kann man sich auch für eine andere Art von Singelton entscheiden,
-jedoch ist dies eine einfache Art Singelton umzusetzen. 
+jedoch ist dies eine sehr einfache Art, das Singelton Pattern umzusetzen. 
