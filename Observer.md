@@ -1,21 +1,20 @@
 Hier die Beschreibung des Observer Patterns mit Codebeispiel.
 ---
-Das Observer Pattern gehört zu den Verhaltensmustern der Entwurfsmuster. Bei
-diesem Muster geht es um Bekanntmachung von Änderungen. Dazu arbeiten vier
+Das Observer Pattern gehört zur Kategorie der Verhaltensmuster der Entwurfsmuster. 
+Bei diesem Muster geht es um die Bekanntmachung von Änderungen. Dazu arbeiten vier
 Klassen zusammen.
-Dazu gehören Subject, Observer, ConcreteSubject und ConcreteObserver.
+
+Diese Klassen sind "Subject", "Observer", "ConcreteSubject" und "ConcreteObserver".
 Dieses Muster ist immer dann anzuwenden, wenn ein Objekt über die Änderung eines
 anderen Objekt in Kenntniss gesetzt werden muss. Ein Beispiel dafür ist eine
-Grafische Oberfläche die Werte anzeigen soll, die sich im laufenden Betrieb
+grafische Oberfläche, die Werte anzeigen soll, die sich im laufenden Betrieb
 ändern können. So gibt es hier einen "Observer", der die Veränderungen wahrnimmt
 und diese dann dementsprechend behandelt. Dabei gibt es verschiedene
 Möglichkeiten den veränderten Status mitzuteilen.
-Sobald sich etwas ändert, werden alle Beobachter informiert. Entweder werden nun
-alle Daten mitgeschickt, oder erst später, sodass nur eine
-Benachrichtigung erfolgt. Eine andere Möglichkeit ist, der Beobachter frägt
-selbst nach Veränderungen. In unserem Beispiel teilt das Subject seine
-Veränderung dem bzw. den Beobachtern mit.
-Das Folgende Beispiel zeigt wie sich die Beobachter anmelden und Veränderungen
+Sobald sich der Status desd Subjektes ändert, werden alle Beobachter informiert. Entweder werden
+alle Daten zu diesem Zeitpunkt mitgeschickt, oder erst später, sodass nur eine
+Benachrichtigung erfolgt. Eine weitere Möglichkeit ist, dass der Beobachter selbstständig nach Veränderungen fragt. In unserem Beispiel teilt das Subject seine Veränderung dem bzw. den Beobachtern mit.
+Das folgende Beispiel zeigt, wie sich die Beobachter beim Subject anmelden und Veränderungen
 mitbekommen.
 
     class Subject {
@@ -94,7 +93,5 @@ mitbekommen.
         oneSubject->setValue(20);
     }
 
-Ein Nachteil ist der hohe Aufwand bei Änderungen am Subject. Hier muss dann auch
-der Observer angepasst werden. Sprich hohe Änderungskosten.
-
-
+Ein Nachteil des Observer Patterns ist der hohe Aufwand bei Änderungen am Subject. Hier muss dann auch
+der Observer angepasst werden, was hohe Änderungskosten zur Folge hat.
