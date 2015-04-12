@@ -1,5 +1,3 @@
-Hier die Beschreibung des Observer Patterns mit Codebeispiel.
----
 Das Observer Pattern gehört zur Kategorie der Verhaltensmuster der Entwurfsmuster. 
 Bei diesem Muster geht es um die Bekanntmachung von Änderungen. Dazu arbeiten vier
 Klassen zusammen.
